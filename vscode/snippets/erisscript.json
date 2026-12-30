@@ -1,0 +1,108 @@
+{
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "function ${1:name}(${2:params}): ${3:void} {",
+      "  $0",
+      "}"
+    ],
+    "description": "Declare an ErisScript function"
+  },
+  "Async Function": {
+    "prefix": "afn",
+    "body": [
+      "async function ${1:name}(${2:params}): Promise<${3:void}> {",
+      "  $0",
+      "}"
+    ],
+    "description": "Declare an async ErisScript function"
+  },
+  "Value Struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "  ${2:x}: ${3:float64};",
+      "  $0",
+      "}"
+    ],
+    "description": "Declare a value type struct"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "class ${1:Name} {",
+      "  ${2:field}: ${3:int};",
+      "",
+      "  constructor(${2:field}: ${3:int}) {",
+      "    this.${2:field} = ${2:field};",
+      "  }",
+      "  $0",
+      "}"
+    ],
+    "description": "Declare an ErisScript class"
+  },
+  "Interface": {
+    "prefix": "iface",
+    "body": [
+      "interface ${1:Name} {",
+      "  ${2:field}: ${3:string};",
+      "  $0",
+      "}"
+    ],
+    "description": "Declare an ErisScript interface"
+  },
+  "Unsafe Block": {
+    "prefix": "unsafe",
+    "body": [
+      "unsafe {",
+      "  $0",
+      "}"
+    ],
+    "description": "Unsafe block for C FFI / raw pointers"
+  },
+  "C Header Import": {
+    "prefix": "cimport",
+    "body": [
+      "import { ${1:sym} } from \"c:${2:header.h}\";"
+    ],
+    "description": "Import symbols directly from a C header"
+  },
+  "Std Module Import": {
+    "prefix": "simport",
+    "body": [
+      "import { ${1:sym} } from \"std:${2:fs}\";"
+    ],
+    "description": "Import from ErisScript standard library"
+  },
+  "Test Assertion": {
+    "prefix": "test",
+    "body": [
+      "if (${1:actual} !== ${2:expected}) {",
+      "  throw new Error(\"${3:assertion failed}\");",
+      "}",
+      "console.log(\"PASS: ${4:name}\");"
+    ],
+    "description": "Quick eris test assertion block"
+  },
+  "JSX Component": {
+    "prefix": "jsx",
+    "body": [
+      "<${1:Card} padding={${2:16}} gap={${3:8}}>",
+      "  <Text text=\"${4:Hello ErisScript}\" />",
+      "  $0",
+      "</${1:Card}>"
+    ],
+    "description": "Zero-VDOM ErisScript JSX block"
+  },
+  "Main Entry": {
+    "prefix": "main",
+    "body": [
+      "function main(): void {",
+      "  $0",
+      "}",
+      "",
+      "main();"
+    ],
+    "description": "ErisScript main function"
+  }
+}

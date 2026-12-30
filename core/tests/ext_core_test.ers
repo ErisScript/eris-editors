@@ -1,0 +1,39 @@
+import {
+  eris_ext_version,
+  eris_ext_is_ers_ext,
+  eris_ext_is_test_prefix,
+  eris_ext_is_test_suffix,
+  eris_ext_diag_severity,
+  eris_ext_lsp_cmd_len,
+  eris_ext_lsp_cmd_byte,
+  eris_ext_lsp_arg_len,
+  eris_ext_lsp_arg_byte,
+} from "../src/ext_core.ers";
+
+function assertEq(actual: int, expected: int, msg: string): void {
+  if (actual !== expected) {
+    throw new Error(`${msg}: expected ${expected}, got ${actual}`);
+  }
+}
+
+assertEq(eris_ext_version(), 10303, "version");
+assertEq(eris_ext_is_ers_ext(101, 114, 115), 1, "ers lower");
+assertEq(eris_ext_is_ers_ext(69, 82, 83), 1, "ERS upper");
+assertEq(eris_ext_is_ers_ext(116, 115, 120), 0, "tsx not ers");
+assertEq(eris_ext_is_test_prefix(116, 101, 115, 116, 95), 1, "test_ prefix");
+assertEq(eris_ext_is_test_prefix(109, 97, 105, 110, 46), 0, "main. not test_");
+assertEq(eris_ext_is_test_suffix(95, 116, 101, 115, 116), 1, "_test suffix");
+assertEq(eris_ext_is_test_suffix(95, 115, 114, 99, 115), 0, "_srcs not _test");
+assertEq(eris_ext_diag_severity(69, 3000), 1, "E3000 error");
+assertEq(eris_ext_diag_severity(87, 101), 2, "W0101 warning");
+assertEq(eris_ext_diag_severity(73, 1), 3, "I0001 info");
+assertEq(eris_ext_lsp_cmd_len(), 4, "cmd len");
+assertEq(eris_ext_lsp_cmd_byte(0), 101, "cmd[0]=e");
+assertEq(eris_ext_lsp_cmd_byte(1), 114, "cmd[1]=r");
+assertEq(eris_ext_lsp_cmd_byte(2), 105, "cmd[2]=i");
+assertEq(eris_ext_lsp_cmd_byte(3), 115, "cmd[3]=s");
+assertEq(eris_ext_lsp_arg_len(), 3, "arg len");
+assertEq(eris_ext_lsp_arg_byte(0), 108, "arg[0]=l");
+assertEq(eris_ext_lsp_arg_byte(1), 115, "arg[1]=s");
+assertEq(eris_ext_lsp_arg_byte(2), 112, "arg[2]=p");
+console.log("ext_core_test: ALL OK");

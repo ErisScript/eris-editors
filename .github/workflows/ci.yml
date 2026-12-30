@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+env:
+  ZED_EXTENSION_CLI_SHA: 9ee3c503a4bbbc6b4a0f8a789acca4871d773223
+
+jobs:
+  vscode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies & smoke test VS Code extension
+        working-directory: vscode
+        run: |
+          npm install --no-audit --no-fund
+          npm test
+
+      - name: Package VSIX
+        working-directory: vscode
+        run: |
+          VER="$(node -p "require('./package.json').version")"
+          npx --yes @vscode/vsce package --out "erisscript-${VER}.vsix"
+
+      - name: Upload VSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: erisscript-vsix
+          path: vscode/erisscript-*.vsix
+
+  zed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2
+
+      - name: Build Zed extension
+        run: cargo build --manifest-path zed/Cargo.toml --target wasm32-wasip2 --release
+
+      - name: Validate with official zed-extension CLI
+        run: |
+          curl -fsSL "https://zed-extension-cli.nyc3.digitaloceanspaces.com/${ZED_EXTENSION_CLI_SHA}/x86_64-unknown-linux-gnu/zed-extension" -o /tmp/zed-extension
+          chmod +x /tmp/zed-extension
+          mkdir -p /tmp/zed-scratch /tmp/zed-out
+          /tmp/zed-extension --source-dir "$PWD/zed" --scratch-dir /tmp/zed-scratch --output-dir /tmp/zed-out
+          ls -la /tmp/zed-out
+          cat /tmp/zed-out/manifest.json

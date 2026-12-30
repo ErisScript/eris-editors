@@ -1,0 +1,91 @@
+// core/src/ext_core.ers — Shared ErisScript extension core compiled to WebAssembly (wasm32).
+// Freestanding integer/byte-level exports with zero host dependencies so VS Code / Open VSX
+// (and any Wasm-capable editor host) can share the same ErisScript logic.
+
+function toLowerAscii(c: int): int {
+  if (c >= 65 && c <= 90) {
+    return c + 32;
+  }
+  return c;
+}
+
+// Encoded version: major * 10000 + minor * 100 + patch (1.3.3 -> 10303).
+export function eris_ext_version(): int {
+  return 10303;
+}
+
+// Returns 1 if the 3 ASCII bytes match "ers" (case-insensitive).
+export function eris_ext_is_ers_ext(c0: int, c1: int, c2: int): int {
+  if (toLowerAscii(c0) === 101 && toLowerAscii(c1) === 114 && toLowerAscii(c2) === 115) {
+    return 1;
+  }
+  return 0;
+}
+
+// Returns 1 if the 5 ASCII bytes match "test_" (case-insensitive).
+export function eris_ext_is_test_prefix(c0: int, c1: int, c2: int, c3: int, c4: int): int {
+  if (
+    toLowerAscii(c0) === 116 &&
+    toLowerAscii(c1) === 101 &&
+    toLowerAscii(c2) === 115 &&
+    toLowerAscii(c3) === 116 &&
+    c4 === 95
+  ) {
+    return 1;
+  }
+  return 0;
+}
+
+// Returns 1 if the 5 ASCII bytes match "_test" (case-insensitive).
+export function eris_ext_is_test_suffix(c0: int, c1: int, c2: int, c3: int, c4: int): int {
+  if (
+    c0 === 95 &&
+    toLowerAscii(c1) === 116 &&
+    toLowerAscii(c2) === 101 &&
+    toLowerAscii(c3) === 115 &&
+    toLowerAscii(c4) === 116
+  ) {
+    return 1;
+  }
+  return 0;
+}
+
+// Diagnostic severity mapping:
+// 1 = Error (E1xxx..E4xxx, prefix 'E' = 69)
+// 2 = Warning (Wxxxx, prefix 'W' = 87)
+// 3 = Info (everything else)
+export function eris_ext_diag_severity(prefix: int, codeNum: int): int {
+  const p = toLowerAscii(prefix);
+  if (p === 101 && codeNum >= 0 && codeNum <= 9999) {
+    return 1;
+  }
+  if (p === 119 && codeNum >= 0 && codeNum <= 9999) {
+    return 2;
+  }
+  return 3;
+}
+
+// Default LSP command string: "eris"
+export function eris_ext_lsp_cmd_len(): int {
+  return 4;
+}
+
+export function eris_ext_lsp_cmd_byte(idx: int): int {
+  if (idx === 0) { return 101; } // 'e'
+  if (idx === 1) { return 114; } // 'r'
+  if (idx === 2) { return 105; } // 'i'
+  if (idx === 3) { return 115; } // 's'
+  return 0;
+}
+
+// Default LSP argument string: "lsp"
+export function eris_ext_lsp_arg_len(): int {
+  return 3;
+}
+
+export function eris_ext_lsp_arg_byte(idx: int): int {
+  if (idx === 0) { return 108; } // 'l'
+  if (idx === 1) { return 115; } // 's'
+  if (idx === 2) { return 112; } // 'p'
+  return 0;
+}

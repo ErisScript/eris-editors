@@ -1,0 +1,7 @@
+node_modules/
+zed/target/
+zed/extension.wasm
+zed/grammars/
+*.vsix
+*.tar.gz
+.DS_Store

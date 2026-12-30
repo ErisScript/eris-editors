@@ -1,0 +1,135 @@
+{
+  "name": "erisscript",
+  "displayName": "ErisScript",
+  "description": "Official language support, LSP client, snippets, formatter, and test runner for ErisScript (.ers) — powered by ErisScript Wasm & eris lsp.",
+  "version": "1.3.3",
+  "publisher": "ErisScript",
+  "license": "Apache-2.0",
+  "icon": "images/icon.png",
+  "homepage": "https://erisscript.github.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ErisScript/eris-editors.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/ErisScript/eris-editors/issues"
+  },
+  "galleryBanner": {
+    "color": "#162033",
+    "theme": "dark"
+  },
+  "keywords": [
+    "erisscript",
+    "eris",
+    "lsp",
+    "llvm",
+    "aot",
+    "wasm",
+    "jsx",
+    "wgpu"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onLanguage:erisscript"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node test/smoke.js"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "erisscript",
+        "aliases": [
+          "ErisScript",
+          "erisscript",
+          "eris"
+        ],
+        "extensions": [
+          ".ers"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "erisscript",
+        "scopeName": "source.erisscript",
+        "path": "./syntaxes/erisscript.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "erisscript",
+        "path": "./snippets/erisscript.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "eris.runFile",
+        "title": "ErisScript: Run Current File"
+      },
+      {
+        "command": "eris.buildRelease",
+        "title": "ErisScript: Build Current File (--release)"
+      },
+      {
+        "command": "eris.checkFile",
+        "title": "ErisScript: Check Current File"
+      },
+      {
+        "command": "eris.runTests",
+        "title": "ErisScript: Run Tests (eris test)"
+      },
+      {
+        "command": "eris.formatDocument",
+        "title": "ErisScript: Format Document (eris fmt)"
+      },
+      {
+        "command": "eris.installDeps",
+        "title": "ErisScript: Install Dependencies (eris install -r)"
+      },
+      {
+        "command": "eris.restartServer",
+        "title": "ErisScript: Restart Language Server"
+      }
+    ],
+    "configuration": {
+      "title": "ErisScript",
+      "properties": {
+        "eris.serverPath": {
+          "type": "string",
+          "default": "eris",
+          "description": "Path to the ErisScript compiler binary (`eris`)."
+        },
+        "eris.serverArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "lsp"
+          ],
+          "description": "Arguments passed to the ErisScript language server."
+        },
+        "eris.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically run `eris fmt --write` when saving an `.ers` file."
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}
