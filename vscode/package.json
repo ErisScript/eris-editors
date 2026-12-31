@@ -3,7 +3,7 @@
   "displayName": "ErisScript",
   "description": "Official language support, LSP client, snippets, formatter, and test runner for ErisScript (.ers) — powered by ErisScript Wasm & eris lsp.",
   "version": "1.3.3",
-  "publisher": "ErisScript",
+  "publisher": "sofiagros",
   "license": "Apache-2.0",
   "icon": "images/icon.png",
   "homepage": "https://erisscript.github.io",

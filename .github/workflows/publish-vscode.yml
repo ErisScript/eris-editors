@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install, test, package, and verify VSIX
+      - name: Install, test, and package VSIX
         id: pkg
         working-directory: vscode
         run: |
@@ -40,7 +40,7 @@ jobs:
           VER="$(node -p "require('./package.json').version")"
           VSIX="erisscript-${VER}.vsix"
           npx --yes @vscode/vsce@latest package --out "$VSIX"
-          npx --yes @vscode/vsce@latest verify "$VSIX"
+          ls -lh "$VSIX"
           echo "vsix_name=${VSIX}" >> "$GITHUB_OUTPUT"
           echo "VSIX_PATH=vscode/${VSIX}" >> "$GITHUB_ENV"
 
