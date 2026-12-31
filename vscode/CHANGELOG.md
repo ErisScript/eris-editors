@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.4 (2027-01-01)
+
+- Fixed TextMate grammar scopes: this/super, class/struct/type names, function and method declarations and calls, properties, and operators now receive proper scopes and are colored by themes (the declaration rules were shadowed by the keyword rules, leaving those tokens in the default foreground)
+- Added the ErisScript Cappuccino color theme
+
 ## 1.3.3 (2026-12-30)
 
 - Initial standalone official release in `ErisScript/eris-editors`
