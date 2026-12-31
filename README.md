@@ -16,7 +16,7 @@ Official editor integrations for **[ErisScript](https://github.com/ErisScript/er
   ```bash
   code --install-extension erisscript-1.3.3.vsix
   ```
-- **Marketplace / Open VSX**: Published automatically by `.github/workflows/publish-vscode.yml` on `v*` tags when `VSCE_PAT` and/or `OVSX_PAT` repository secrets are configured.
+- **Marketplace / Open VSX**: Published automatically by `.github/workflows/publish-vscode.yml` on `v*` tags (or manual `workflow_dispatch`) using **OIDC Trusted Publishing** (`--oidc` for Visual Studio Marketplace and `--trusted-publishing` for Open VSX) — no long-lived PAT secrets required.
 
 ### Zed
 Search for **`ErisScript`** in `zed: extensions` (once the PR to `zed-industries/extensions` is merged), or install locally via `zed: install dev extension` pointing to `zed/`.
