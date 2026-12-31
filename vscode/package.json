@@ -73,6 +73,13 @@
         "path": "./snippets/erisscript.json"
       }
     ],
+    "themes": [
+      {
+        "label": "ErisScript Cappuccino",
+        "uiTheme": "vs",
+        "path": "./themes/erisscript-cappuccino-color-theme.json"
+      }
+    ],
     "commands": [
       {
         "command": "eris.runFile",
