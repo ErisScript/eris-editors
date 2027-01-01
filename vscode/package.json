@@ -2,7 +2,7 @@
   "name": "erisscript",
   "displayName": "ErisScript",
   "description": "Official language support, LSP client, snippets, formatter, and test runner for ErisScript (.ers) — powered by ErisScript Wasm & eris lsp.",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "publisher": "sofiagros",
   "license": "Apache-2.0",
   "icon": "images/icon.png",
@@ -71,6 +71,13 @@
       {
         "language": "erisscript",
         "path": "./snippets/erisscript.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "ErisScript Cappuccino",
+        "uiTheme": "vs",
+        "path": "./themes/erisscript-cappuccino-color-theme.json"
       }
     ],
     "commands": [

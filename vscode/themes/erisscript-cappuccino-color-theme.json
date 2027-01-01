@@ -1,0 +1,134 @@
+{
+  "colors": {
+    "editor.background": "#FAF4EC",
+    "editor.foreground": "#43302B",
+    "editor.inactiveSelectionBackground": "#EFE0CB",
+    "editor.lineHighlightBackground": "#F1E4D3",
+    "editor.selectionBackground": "#E8D5B7",
+    "editorBracketMatch.background": "#E8D5B7",
+    "editorBracketMatch.border": "#B08968",
+    "editorCursor.foreground": "#9C6644",
+    "editorIndentGuide.activeBackground1": "#DDB892",
+    "editorIndentGuide.background1": "#EFE3D0",
+    "editorLineNumber.activeForeground": "#7F5539",
+    "editorLineNumber.foreground": "#C9A87C",
+    "editorWhitespace.foreground": "#E3D0B8"
+  },
+  "name": "ErisScript Cappuccino",
+  "semanticHighlighting": false,
+  "tokenColors": [
+    {
+      "scope": [
+        "comment"
+      ],
+      "settings": {
+        "fontStyle": "italic",
+        "foreground": "#A98A6D"
+      }
+    },
+    {
+      "scope": [
+        "keyword.control",
+        "storage"
+      ],
+      "settings": {
+        "foreground": "#8C4A2F"
+      }
+    },
+    {
+      "scope": [
+        "keyword.operator"
+      ],
+      "settings": {
+        "foreground": "#6B4226"
+      }
+    },
+    {
+      "scope": [
+        "string"
+      ],
+      "settings": {
+        "foreground": "#5C7350"
+      }
+    },
+    {
+      "scope": [
+        "constant.numeric",
+        "constant.language",
+        "constant.character.escape"
+      ],
+      "settings": {
+        "foreground": "#B4652A"
+      }
+    },
+    {
+      "scope": [
+        "support.type.primitive"
+      ],
+      "settings": {
+        "foreground": "#A9713F"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.type"
+      ],
+      "settings": {
+        "fontStyle": "bold",
+        "foreground": "#7F5539"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.function",
+        "support.function",
+        "support.class"
+      ],
+      "settings": {
+        "foreground": "#6D4C7D"
+      }
+    },
+    {
+      "scope": [
+        "variable.language"
+      ],
+      "settings": {
+        "fontStyle": "italic",
+        "foreground": "#A63D40"
+      }
+    },
+    {
+      "scope": [
+        "variable.other.property"
+      ],
+      "settings": {
+        "foreground": "#795548"
+      }
+    },
+    {
+      "scope": [
+        "entity.name.tag"
+      ],
+      "settings": {
+        "foreground": "#8C4A2F"
+      }
+    },
+    {
+      "scope": [
+        "entity.other.attribute-name"
+      ],
+      "settings": {
+        "foreground": "#A9713F"
+      }
+    },
+    {
+      "scope": [
+        "punctuation"
+      ],
+      "settings": {
+        "foreground": "#6B4226"
+      }
+    }
+  ],
+  "type": "light"
+}
