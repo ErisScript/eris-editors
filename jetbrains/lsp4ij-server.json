@@ -1,0 +1,12 @@
+{
+  "name": "ErisScript LSP",
+  "command": "eris lsp",
+  "filePatterns": [
+    "*.ers"
+  ],
+  "languageId": "erisscript",
+  "rootMarkers": [
+    "eris.toml",
+    ".git"
+  ]
+}

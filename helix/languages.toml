@@ -1,0 +1,24 @@
+# ErisScript language & LSP configuration for Helix.
+# Copy or merge into ~/.config/helix/languages.toml, then run:
+#   hx --grammar fetch && hx --grammar build
+
+[language-server.eris-lsp]
+command = "eris"
+args = ["lsp"]
+
+[[language]]
+name = "erisscript"
+scope = "source.erisscript"
+injection-regex = "erisscript"
+file-types = ["ers"]
+roots = ["eris.toml", ".git"]
+comment-token = "//"
+block-comment-tokens = { start = "/*", end = "*/" }
+indent = { tab-width = 2, unit = "  " }
+language-servers = ["eris-lsp"]
+formatter = { command = "eris", args = ["fmt"] }
+auto-format = true
+
+[[grammar]]
+name = "erisscript"
+source = { git = "https://github.com/ErisScript/tree-sitter-erisscript", rev = "main" }
