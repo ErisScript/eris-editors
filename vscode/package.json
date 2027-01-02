@@ -134,7 +134,33 @@
           "description": "Automatically run `eris fmt --write` when saving an `.ers` file."
         }
       }
-    }
+    },
+    "breakpoints": [
+      {
+        "language": "erisscript"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "erisscript",
+        "label": "ErisScript (eris dap)",
+        "program": "eris",
+        "args": [
+          "dap"
+        ],
+        "languages": [
+          "erisscript"
+        ],
+        "initialConfigurations": [
+          {
+            "type": "erisscript",
+            "request": "launch",
+            "name": "Debug current ErisScript file",
+            "program": "${file}"
+          }
+        ]
+      }
+    ]
   },
   "dependencies": {
     "vscode-languageclient": "^9.0.1"
