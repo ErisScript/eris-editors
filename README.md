@@ -7,6 +7,9 @@ Official editor integrations for **[ErisScript](https://github.com/ErisScript/er
 | **VS Code / Cursor / Windsurf / VSCodium** | [`vscode/`](vscode/) | Visual Studio Marketplace · Open VSX · GitHub Releases `.vsix` | `wasm/ext_core.wasm` + `eris lsp` / `eris fmt` / `eris test` |
 | **Zed** | [`zed/`](zed/) | Official [`zed-industries/extensions`](https://github.com/zed-industries/extensions) registry | Auto-downloads/runs `eris lsp` (Rust `zed_extension_api` host shim required by Zed) |
 | **Neovim** | [`neovim/`](neovim/) | `lazy.nvim` (`"ErisScript/eris-editors"`, `rtp = "neovim"`) | `eris lsp` + `:ErisRun` / `:ErisBuild` / `:ErisCheck` / `:ErisTest` / `:ErisFmt` |
+| **Helix** | [`helix/`](helix/) | `~/.config/helix/languages.toml` | `eris lsp` + `eris fmt` + `tree-sitter-erisscript` |
+| **Emacs** | [`emacs/`](emacs/) | `erisscript-mode.el` (Emacs 28+) | `eglot` / `lsp-mode` (`eris lsp`) + `eris fmt` |
+| **JetBrains** | [`jetbrains/`](jetbrains/) | LSP4IJ plugin configuration | `eris lsp` + VS Code TextMate bundle |
 | **Shared Wasm Core** | [`core/`](core/) | Built into `vscode/wasm/ext_core.wasm` | 100% pure ErisScript (`--target wasm32 --release`) |
 
 ## Quick Install
